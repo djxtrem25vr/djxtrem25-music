@@ -23,12 +23,15 @@
 
   if (playlistId && playerFrame) {
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
+    // YouTube requires an HTTP Referer (or equivalent client identity) for embedded playback.
+    // Set the policy before assigning src and inserting the iframe into the document.
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.title = "DJ Xtrem25(VR) YouTube grojaraštis";
     iframe.loading = "lazy";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
+    iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
     playerFrame.replaceChildren(iframe);
     if (allSongsLink) {
       allSongsLink.href = `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
